@@ -6,7 +6,7 @@
 
 # thktree-fontend-harness-bootstrap
 
-前端 / 全栈项目 **约定骨架**（协作 skill · 双轨 docs · test-script harness）。
+大前端项目 **约定骨架**（协作 skill · 双轨 docs · test-script harness）。
 
 > **状态：** 已从 `thktree-tauri/tmp/bootstrap-greenfield-sim` **迁出为独立仓**。  
 > 用途：新项目 bootstrap 对照树 / 约定真源之一；产品仓（如 `thktree-tauri`）按此结构对齐。
@@ -15,12 +15,12 @@
 
 ## 从这里开始
 
-1. **`AGENTS.md`** — 先分清测试轨还是开发轨  
-2. **自己的** 进度：  
-   - 测试轨 → `docs/test/PROGRESS.md`  
-   - 开发轨 → `docs/dev/PROGRESS.md` · `docs/_tmp/`  
-3. 测试宪法 → `docs/test/SYSTEM.md`  
-4. 运行测试 → skill **`yk-frontend-project-test`** · `npm run test:unit|integration|e2e`  
+1. **`AGENTS.md`** — 先分清测试轨还是开发轨
+2. **自己的** 进度：
+   - 测试轨 → `docs/test/PROGRESS.md`
+   - 开发轨 → `docs/dev/PROGRESS.md` · `docs/_tmp/`
+3. 测试宪法 → `docs/test/SYSTEM.md`
+4. 运行测试 → skill **`yk-frontend-project-test`** · `npm run test:unit|integration|e2e`
 
 ---
 
@@ -61,8 +61,8 @@
 
 ## Bootstrap 职责
 
-- **Project bootstrap（总入口）:** `README.md`, `AGENTS.md`, `docs/dev/`，`.agents/skills/`，再 **调用** test skeleton。  
-- **`bootstrap-test-skeleton`（叶子）:** `docs/test/`、**`test-script/`**、`yk-frontend-project-test` skill（**无** test sub-repo）。  
+- **Project bootstrap（总入口）:** `README.md`, `AGENTS.md`, `docs/dev/`，`.agents/skills/`，再 **调用** test skeleton。
+- **`bootstrap-test-skeleton`（叶子）:** `docs/test/`、**`test-script/`**、`yk-frontend-project-test` skill（**无** test sub-repo）。
 
 ---
 
@@ -100,8 +100,8 @@
 
 **AI 时代改变了天平：**
 
-1. **模式 / tools / util 可以跨项目借鉴**（AI 移植成本低）。  
-2. **合并 + 双端重跑仍然很贵** — AI 省不了 CI 时间和发布耦合。  
+1. **模式 / tools / util 可以跨项目借鉴**（AI 移植成本低）。
+2. **合并 + 双端重跑仍然很贵** — AI 省不了 CI 时间和发布耦合。
 3. 因此默认是：**共享「怎么测、测什么、叫什么」；不强行共享「每一行怎么点控件」。**
 
 ### 3. 共享深度三档（默认选浅）
@@ -116,35 +116,35 @@ Bootstrap 本身实现 **A**。消费方可审慎添加 **B**。**C** 需要书�
 
 ### 4. 多平台（如 Flutter 双端）在本原则下怎么做
 
-- **一份** 测试宪法 / 测试进度 / case-map。  
-- **场景名共用**；操作层可按平台薄拆。  
-- **运行入口可拆**（工具链不同，如 `test:e2e:android` / `test:e2e:ios`）。  
-- **不是** 两个测试 agent（除非组织真拆成两队）。  
+- **一份** 测试宪法 / 测试进度 / case-map。
+- **场景名共用**；操作层可按平台薄拆。
+- **运行入口可拆**（工具链不同，如 `test:e2e:android` / `test:e2e:ios`）。
+- **不是** 两个测试 agent（除非组织真拆成两队）。
 - 平台是 **测试轨下的矩阵**，不是第二套 bootstrap。
 
 ### 5. 如何避免「每次 merge 都双端重跑到累死」
 
 即使有一点共享代码：
 
-1. **按路径分流 CI** — 只动一侧操作层就不要强绑另一侧全量 E2E。声明跨平台影响的公共变更才双跑。  
-2. **金字塔** — 日常 unit + 薄中间层；设备 E2E 少而狠；全矩阵放夜间或发版门禁。  
-3. **禁止倒金字塔** — 不要默认每个 PR 双端完整 E2E。  
-4. **改 shared 必须能回答：** 影响哪些 case？本 PR 是否必须双端？  
+1. **按路径分流 CI** — 只动一侧操作层就不要强绑另一侧全量 E2E。声明跨平台影响的公共变更才双跑。
+2. **金字塔** — 日常 unit + 薄中间层；设备 E2E 少而狠；全矩阵放夜间或发版门禁。
+3. **禁止倒金字塔** — 不要默认每个 PR 双端完整 E2E。
+4. **改 shared 必须能回答：** 影响哪些 case？本 PR 是否必须双端？
 
 ### 6. 决策清单（人与 agent）
 
 添加共享包或 sub-repo 前，以下问题**全部为是**才能继续，否则停下：
 
-- [ ] 是否**少改**且**与平台无关**？  
-- [ ] 若只靠跨项目**借鉴/移植**，是否已够用一年？  
-- [ ] 消费方能否**钉版本**、避免强同步发版？  
-- [ ] 每次消费方 merge 的双端 E2E 是否**有人愿意付 CI/时间成本**？  
+- [ ] 是否**少改**且**与平台无关**？
+- [ ] 若只靠跨项目**借鉴/移植**，是否已够用一年？
+- [ ] 消费方能否**钉版本**、避免强同步发版？
+- [ ] 每次消费方 merge 的双端 E2E 是否**有人愿意付 CI/时间成本**？
 
 任一为否 → **停在约定层，或留在本平台/本仓**。
 
 ### 7. 一句话
 
-> **Bootstrap 共享的是测试宪法，不是一堆易碎 UI 辅助的巨型公共仓。**  
+> **Bootstrap 共享的是测试宪法，不是一堆易碎 UI 辅助的巨型公共仓。**
 > 鼓励跨项目学习；**跨平台强行合代码不是默认。**
 
 ---
