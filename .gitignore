@@ -1,0 +1,15 @@
+# secrets
+.env
+.env.*
+!.env.example
+docs/test/secrets.keys.md
+docs/test/secrets.keys.*.md
+**/secrets/**
+*.pem
+
+# test / build noise
+node_modules/
+dist/
+test-results/
+playwright-report/
+src-tauri/target/

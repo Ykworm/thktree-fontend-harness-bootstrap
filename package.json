@@ -1,0 +1,13 @@
+{
+  "name": "thktree-fontend-harness-bootstrap",
+  "private": true,
+  "description": "Frontend harness bootstrap scaffold (scripts are stubs until product-specific runners land)",
+  "scripts": {
+    "test:unit": "echo \"TODO: unit runner\"",
+    "test:integration": "echo \"TODO: integration mid-layer (contracts + true-net)\"",
+    "test:integration:live": "echo \"TODO: true-net only\"",
+    "test:e2e": "echo \"TODO: true-shell UI E2E only\"",
+    "test:integration:bootstrap": "echo \"TODO: docs/test/secrets.keys.md \u2192 .env (no commit)\"",
+    "check:modules": "bash tools/check_module_registry.sh"
+  }
+}
