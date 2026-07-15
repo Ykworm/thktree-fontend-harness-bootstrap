@@ -6,10 +6,11 @@
 
 # thktree-fontend-harness-bootstrap
 
+![Status: Pre-Alpha](https://img.shields.io/badge/status-pre--alpha-orange) ![Version](https://img.shields.io/badge/version-0.0.1--dev-blue)
+
 大前端项目 **约定骨架**（协作 skill · 双轨 docs · test-script harness）。
 
-> **状态：** 已从 `thktree-tauri/tmp/bootstrap-greenfield-sim` **迁出为独立仓**。  
-> 用途：新项目 bootstrap 对照树 / 约定真源之一；产品仓（如 `thktree-tauri`）按此结构对齐。
+> **这不是 beta。** 这是一份工作草稿 / 概念验证，用于约定对齐。
 
 ---
 

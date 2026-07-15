@@ -6,10 +6,11 @@ English · **[中文](README_zh-CN.md)**
 
 # thktree-fontend-harness-bootstrap
 
+![Status: Pre-Alpha](https://img.shields.io/badge/status-pre--alpha-orange) ![Version](https://img.shields.io/badge/version-0.0.1--dev-blue)
+
 Frontend project **convention skeleton** (collaboration skills · dual-track docs · test-script harness).
 
-> **Status:** Migrated from `thktree-tauri/tmp/bootstrap-greenfield-sim` into a **standalone repo**.  
-> Purpose: Bootstrap reference tree for new projects / single source of truth for conventions; product repos (e.g. `thktree-tauri`) align to this structure.
+> **This is not beta.** This is a working draft / proof of concept for convention alignment.
 
 ---
 
