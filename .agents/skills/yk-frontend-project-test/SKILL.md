@@ -31,6 +31,16 @@ description: >
 - 密钥：真 key **只**在 gitignore 的 **`docs/test/secrets.keys.md`**（模板 `secrets.example.md`）→ bootstrap → `.env`；**不要**把 requirements 当密钥库；永不 commit / 不打印 key。  
 - 每切片：PROGRESS + commit。  
 
+## 失败诊断原则
+
+**测试失败 ≠ 测试脚本有问题。** 按以下顺序排查，禁止直接跳到修脚本：
+
+1. **被测对象** — 程序行为是否符合预期？（UI / 逻辑 / 数据）
+2. **环境** — 配置、依赖、网络、密钥
+3. **测试脚本本身** — 选择器、超时、断言逻辑
+
+> 适用：unit / integration / e2e 全层级。
+
 ## 命令
 
 ```bash

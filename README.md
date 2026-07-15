@@ -1,3 +1,9 @@
+<div align="right">
+
+English · **[中文](README_zh-CN.md)**
+
+</div>
+
 # thktree-fontend-harness-bootstrap
 
 Frontend / 全栈项目 **约定骨架**（协作 skill · 双轨 docs · test-script harness）。
