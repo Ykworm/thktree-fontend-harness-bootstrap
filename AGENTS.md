@@ -35,3 +35,4 @@ REPO=$(basename "$(git rev-parse --show-toplevel)")
 - `test:integration` ≠ E2E  
 - 模块 id 只认 `docs/modules/README.md`  
 - `npm run check:modules` 或 `bash tools/check_module_registry.sh`  
+- **禁止章节符号（Unicode U+00A7 / section sign）**：聊天回复、`docs/**`、`docs/_tmp/**`、commit/PR 说明、skill 正文 **一律不得出现该字符**。章节交叉引用写 **「第 N 节」** 或直接写标题（如 `见第 11.4 节` / `见「红线」`）。细则见 `chinese-documentation` skill（若本仓有）；**本条常驻生效，不依赖用户是否触发该 skill**  

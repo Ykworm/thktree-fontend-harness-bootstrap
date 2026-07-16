@@ -52,3 +52,7 @@ npm run test:e2e:ui:legacy        # 实验，不算完成
 ```
 
 Harness：`test-script/`（同仓，无 sub-repo）。
+
+## 文案硬规则
+
+- **禁止章节符号（Unicode U+00A7 / section sign）**：聊天、`docs/**`、`docs/_tmp/**`、commit/PR、skill 正文一律不得出现该字符；交叉引用写「第 N 节」。**常驻生效**。  

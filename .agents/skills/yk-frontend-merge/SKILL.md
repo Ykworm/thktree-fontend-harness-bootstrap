@@ -39,4 +39,8 @@ litemode / fullmode / newmode 的 **`merge` 节点** 委托本 skill。
 
 ## 不做
 
-- 不在 freemode 里自动跑（除非 newmode 显式含 `merge`）  
+- 不在 freemode 里自动跑（除非 newmode 显式含 `merge`）
+
+## 文案硬规则
+
+- **禁止章节符号（Unicode U+00A7 / section sign）**：聊天、`docs/**`、`docs/_tmp/**`、commit/PR、skill 正文一律不得出现该字符；交叉引用写「第 N 节」。**常驻生效**。  

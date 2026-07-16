@@ -16,3 +16,8 @@ description: >
 - 有用结果要留下 → 升 **litemode/fullmode** 再收尾  
 
 默认日常请用 **litemode**。
+
+## 硬约束
+
+- **禁止章节符号（Unicode U+00A7 / section sign）**：聊天、`docs/**`、`docs/_tmp/**`、commit/PR、skill 正文一律不得出现该字符；交叉引用写「第 N 节」。**常驻生效**。  
+- 仍禁止把密钥提交进 git、禁止对共享分支 force push  

@@ -69,4 +69,5 @@ worktree → discuss → go-gate → plan → go-gate → read-tmp
 - `_tmp` 必须有；worktree 先于 discuss  
 - 不默认写/跑大测试脚本  
 - merge 后默认保留 worktree 目录；清的是 **`_tmp` 文件**，不是 worktree  
-- cleanup 默认夹在 **ctsync → commit(docs)** 之间，不在 merge 后  
+- cleanup 默认夹在 **ctsync → commit(docs)** 之间，不在 merge 后
+- **禁止章节符号（Unicode U+00A7 / section sign）**：聊天、`docs/**`、`docs/_tmp/**`、commit/PR、skill 正文一律不得出现该字符；交叉引用写「第 N 节」。**常驻生效**。  

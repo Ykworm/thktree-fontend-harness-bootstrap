@@ -54,4 +54,5 @@ litemode 跳过 ctsync 时：**默认不清**（避免未迁结论丢失）。
 - **只动** `docs/_tmp/` 下与 `<topic>` 相关的文件  
 - 禁止 `rm -rf docs/_tmp` 整目录  
 - 禁止在 go-gate 前 / implement 中途自动清讨论稿  
-- 流程默认位置：**ctsync 与 docs commit 之间**  
+- 流程默认位置：**ctsync 与 docs commit 之间**
+- **禁止章节符号（Unicode U+00A7 / section sign）**：聊天、`docs/**`、`docs/_tmp/**`、commit/PR、skill 正文一律不得出现该字符；交叉引用写「第 N 节」。**常驻生效**。  

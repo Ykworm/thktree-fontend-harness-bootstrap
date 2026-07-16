@@ -140,4 +140,8 @@ nodes:
 ## 7. 与「模块登记」
 
 - 不强迫人手跑登记脚本  
-- `register-module` / `ctsync` 时按 `docs/modules/README.md`；冲突 **停并说明**  
+- `register-module` / `ctsync` 时按 `docs/modules/README.md`；冲突 **停并说明**
+
+## 文案硬规则
+
+- **禁止章节符号（Unicode U+00A7 / section sign）**：聊天、`docs/**`、`docs/_tmp/**`、commit/PR、skill 正文一律不得出现该字符；交叉引用写「第 N 节」。**常驻生效**。  

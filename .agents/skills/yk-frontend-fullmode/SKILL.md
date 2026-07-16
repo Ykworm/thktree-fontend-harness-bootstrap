@@ -61,4 +61,5 @@ worktree → discuss → go-gate → plan → go-gate → read-tmp
 
 - 禁止主仓未提交 discuss 直接 worktree  
 - 禁止未 commit 代码就 ctsync  
-- cleanup-docs-tmp 只删 `docs/_tmp/<topic>*`，不删 worktree；位置在 **ctsync 与 docs commit 之间**  
+- cleanup-docs-tmp 只删 `docs/_tmp/<topic>*`，不删 worktree；位置在 **ctsync 与 docs commit 之间**
+- **禁止章节符号（Unicode U+00A7 / section sign）**：聊天、`docs/**`、`docs/_tmp/**`、commit/PR、skill 正文一律不得出现该字符；交叉引用写「第 N 节」。**常驻生效**。  

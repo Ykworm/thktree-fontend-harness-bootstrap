@@ -25,8 +25,9 @@ description: >
 1. **只改 `docs/`**（及本仓明确的文档路径）；禁止改 `src/`、`lib/`、`test-script/`、`integration_test/` 等业务/测试代码。  
 2. **禁止**本 skill 内执行 `git add` / `git commit` / `git push`。  
 3. **模块 id 只认** `docs/modules/README.md` 登记表；禁止 `mkdir docs/modules/<自创名>`。  
-4. **代码侧未 commit → 整 skill 中止**（见 §2）。  
-5. **未得到用户对影响清单的确认 → 不改任何 doc 文件。**
+4. **代码侧未 commit → 整 skill 中止**（见第 2 节）。  
+5. **未得到用户对影响清单的确认 → 不改任何 doc 文件。**  
+6. **禁止章节符号（Unicode U+00A7 / section sign）**：聊天、`docs/**`、`docs/_tmp/**`、commit/PR、skill 正文一律不得出现该字符；交叉引用写「第 N 节」。**常驻生效**。  
 
 ---
 
@@ -48,7 +49,7 @@ git status --porcelain
 | 结果 | Agent 行为 |
 |------|------------|
 | 存在 BLOCKER | **立即停止**。输出：`ctsync ABORT：请先 commit 代码/测试，再运行 ctsync。` 并列出未提交的非 docs 路径。 |
-| 无 BLOCKER | 继续 §3 |
+| 无 BLOCKER | 继续第 3 节 |
 
 本 skill **绝不**自动 `git commit` 去「帮你清闸门」。
 
@@ -74,7 +75,7 @@ git diff --name-only HEAD~1..HEAD
 
 ### Step 1 — 闸门
 
-执行 §2；未通过则 **ABORT**。
+执行第 2 节；未通过则 **ABORT**。
 
 ### Step 2 — 登记表与一致性
 
@@ -159,4 +160,4 @@ registry check：OK | BLOCKER: …
 … → commit（代码+测试）→ ctsync（本 skill）→ commit（文档）→ merge
 ```
 
-若跳过前置 commit 直接调本 skill → §2 **ABORT**。
+若跳过前置 commit 直接调本 skill → 第 2 节 **ABORT**。
