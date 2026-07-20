@@ -91,7 +91,9 @@ echo ""
 # --- tools ---
 echo "[tools]"
 mkdir -p "$TARGET/tools"
-copy_item "$BOOTSTRAP_DIR/tools/check_module_registry.sh" "$TARGET/tools/check_module_registry.sh"
+for tool in "$BOOTSTRAP_DIR"/tools/*.sh; do
+  copy_item "$tool" "$TARGET/tools/$(basename "$tool")"
+done
 echo ""
 
 # --- .env.example ---
@@ -117,6 +119,8 @@ else
     "test:integration": "echo \"TODO: integration mid-layer (contracts + true-net)\"",
     "test:integration:live": "echo \"TODO: true-net only\"",
     "test:e2e": "echo \"TODO: true-shell UI E2E only\"",
+    "test:e2e:android": "echo \"TODO: true-shell UI E2E (android)\"",
+    "test:e2e:ios": "echo \"TODO: true-shell UI E2E (ios)\"",
     "test:integration:bootstrap": "echo \"TODO: docs/test/secrets.keys.md -> .env (no commit)\"",
     "check:modules": "bash tools/check_module_registry.sh"
   }

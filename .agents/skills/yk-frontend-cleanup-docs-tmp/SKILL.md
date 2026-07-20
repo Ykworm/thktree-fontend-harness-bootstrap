@@ -51,8 +51,8 @@ litemode 跳过 ctsync 时：**默认不清**（避免未迁结论丢失）。
 
 ## 4. 硬约束
 
-- **只动** `docs/_tmp/` 下与 `<topic>` 相关的文件  
-- 禁止 `rm -rf docs/_tmp` 整目录  
-- 禁止在 go-gate 前 / implement 中途自动清讨论稿  
-- 流程默认位置：**ctsync 与 docs commit 之间**
-- **禁止章节符号（Unicode U+00A7 / section sign）**：聊天、`docs/**`、`docs/_tmp/**`、commit/PR、skill 正文一律不得出现该字符；交叉引用写「第 N 节」。**常驻生效**。  
+- **只动** `docs/_tmp/` 下与 `<topic>` 相关的文件（`_tmp` 可能同时有别的 topic 在讨论，误删即丢上下文）  
+- 禁止 `rm -rf docs/_tmp` 整目录（整目录删除会波及其他进行中的 topic）  
+- 禁止在 go-gate 前 / implement 中途自动清讨论稿（讨论稿仍是实现对齐依据，用完才能清）  
+- 流程默认位置：**ctsync 与 docs commit 之间**（先迁结论再删稿，删除随 docs commit 一次落定）
+- **禁止章节符号（Unicode U+00A7 / section sign）**：聊天、`docs/**`、`docs/_tmp/**`、commit/PR、skill 正文一律不得出现该字符（部分渲染器/字体会把它显示成乱码或异常空白）；交叉引用写「第 N 节」。**常驻生效**。  

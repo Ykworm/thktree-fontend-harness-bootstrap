@@ -30,6 +30,7 @@ docs/
   _tmp/<topic>.md       # ★ chat 轨
 test-script/
   unit/ integration/ e2e/
+    e2e/<platform>/   # 真壳 E2E 按平台分目录（android / ios / web / desktop）；不抽跨平台公共层
 ```
 
 ## 4. 硬规则

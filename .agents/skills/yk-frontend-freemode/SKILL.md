@@ -19,5 +19,5 @@ description: >
 
 ## 硬约束
 
-- **禁止章节符号（Unicode U+00A7 / section sign）**：聊天、`docs/**`、`docs/_tmp/**`、commit/PR、skill 正文一律不得出现该字符；交叉引用写「第 N 节」。**常驻生效**。  
-- 仍禁止把密钥提交进 git、禁止对共享分支 force push  
+- **禁止章节符号（Unicode U+00A7 / section sign）**：聊天、`docs/**`、`docs/_tmp/**`、commit/PR、skill 正文一律不得出现该字符（部分渲染器/字体会把它显示成乱码或异常空白）；交叉引用写「第 N 节」。**常驻生效**。  
+- 仍禁止把密钥提交进 git、禁止对共享分支 force push（这两类错误不可逆且波及他人；自由不等于免责）  

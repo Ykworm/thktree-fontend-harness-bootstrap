@@ -22,12 +22,12 @@ description: >
 
 ## 1. 硬约束
 
-1. **只改 `docs/`**（及本仓明确的文档路径）；禁止改 `src/`、`lib/`、`test-script/`、`integration_test/` 等业务/测试代码。  
-2. **禁止**本 skill 内执行 `git add` / `git commit` / `git push`。  
-3. **模块 id 只认** `docs/modules/README.md` 登记表；禁止 `mkdir docs/modules/<自创名>`。  
-4. **代码侧未 commit → 整 skill 中止**（见第 2 节）。  
-5. **未得到用户对影响清单的确认 → 不改任何 doc 文件。**  
-6. **禁止章节符号（Unicode U+00A7 / section sign）**：聊天、`docs/**`、`docs/_tmp/**`、commit/PR、skill 正文一律不得出现该字符；交叉引用写「第 N 节」。**常驻生效**。  
+1. **只改 `docs/`**（及本仓明确的文档路径）；禁止改 `src/`、`lib/`、`test-script/`、`integration_test/` 等业务/测试代码（本 skill 只做文档回写，改代码会混淆 diff 与文档来源）。  
+2. **禁止**本 skill 内执行 `git add` / `git commit` / `git push`（提交时机归流程的 commit 节点，越权提交会绕过闸门）。  
+3. **模块 id 只认** `docs/modules/README.md` 登记表；禁止 `mkdir docs/modules/<自创名>`（id 是全仓词汇表，自创 id 会让文档与代码对不上）。  
+4. **代码侧未 commit → 整 skill 中止**（见第 2 节；改动范围取自提交 diff，无提交则无范围）。  
+5. **未得到用户对影响清单的确认 → 不改任何 doc 文件。**（影响面可能跨模块，确认是唯一的防误改闸门）  
+6. **禁止章节符号（Unicode U+00A7 / section sign）**：聊天、`docs/**`、`docs/_tmp/**`、commit/PR、skill 正文一律不得出现该字符（部分渲染器/字体会把它显示成乱码或异常空白）；交叉引用写「第 N 节」。**常驻生效**。  
 
 ---
 

@@ -43,4 +43,4 @@ litemode / fullmode / newmode 的 **`merge` 节点** 委托本 skill。
 
 ## 文案硬规则
 
-- **禁止章节符号（Unicode U+00A7 / section sign）**：聊天、`docs/**`、`docs/_tmp/**`、commit/PR、skill 正文一律不得出现该字符；交叉引用写「第 N 节」。**常驻生效**。  
+- **禁止章节符号（Unicode U+00A7 / section sign）**：聊天、`docs/**`、`docs/_tmp/**`、commit/PR、skill 正文一律不得出现该字符（部分渲染器/字体会把它显示成乱码或异常空白）；交叉引用写「第 N 节」。**常驻生效**。  

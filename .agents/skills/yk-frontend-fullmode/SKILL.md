@@ -19,10 +19,8 @@ description: >
 ## 1. 路径
 
 ```bash
-REPO=$(basename "$(git rev-parse --show-toplevel)")
-# worktree ../${REPO}-worktrees/<topic>
-# branch   ${REPO}/<topic>
-# _tmp     docs/_tmp/<topic>.md
+bash tools/yk_worktree.sh <topic>   # 幂等：建 worktree + 分支，输出 Worktree: <绝对路径>
+# worktree ../<repo>-worktrees/<topic> · branch <repo>/<topic> · _tmp docs/_tmp/<topic>.md
 ```
 
 ## 2. 节点顺序
@@ -36,13 +34,13 @@ worktree → discuss → go-gate → plan → go-gate → read-tmp
 
 | 节点 | 具体做什么 |
 |------|------------|
-| `worktree` | 先建隔离检出；报绝对路径 |
+| `worktree` | `bash tools/yk_worktree.sh <topic>` 建隔离检出；报绝对路径 |
 | `discuss` / `plan` / 双 `go-gate` | 方向确认 + plan 后再确认 |
 | `read-tmp` | 开写前再读 |
 | `implement` / `unit` | 业务 + 必跑 unit |
 | `dev-integration-test` | **写/改** integration 测试脚本与 case |
 | `dev-e2e-test` | **写/改** e2e 测试脚本与 case；写完尽量跑通 |
-| `commit` #1 | 提交代码+测试 |
+| `commit` #1 | 先 `bash tools/yk_check_ready.sh <topic>`（失败则停），再提交代码+测试 |
 | `ctsync` | **`yk-frontend-context-sync`（必做）**；未 commit 非 docs → 拒绝 |
 | `cleanup-docs-tmp` | **`yk-frontend-cleanup-docs-tmp`**：结论已进正式 docs 后清 `_tmp` |
 | `commit` #2 | 提交 **docs**（含正式文档改动 + `_tmp` 删除） |
@@ -59,7 +57,7 @@ worktree → discuss → go-gate → plan → go-gate → read-tmp
 
 ## 4. 硬约束
 
-- 禁止主仓未提交 discuss 直接 worktree  
-- 禁止未 commit 代码就 ctsync  
-- cleanup-docs-tmp 只删 `docs/_tmp/<topic>*`，不删 worktree；位置在 **ctsync 与 docs commit 之间**
-- **禁止章节符号（Unicode U+00A7 / section sign）**：聊天、`docs/**`、`docs/_tmp/**`、commit/PR、skill 正文一律不得出现该字符；交叉引用写「第 N 节」。**常驻生效**。  
+- 禁止主仓未提交 discuss 直接 worktree（主仓要始终保持干净可合入，实验只在隔离检出里进行）  
+- 禁止未 commit 代码就 ctsync（ctsync 的改动范围取自提交 diff，无提交则无范围可同步）  
+- cleanup-docs-tmp 只删 `docs/_tmp/<topic>*`，不删 worktree；位置在 **ctsync 与 docs commit 之间**（先迁出硬结论再删稿，删除随 docs commit 一次落定）
+- **禁止章节符号（Unicode U+00A7 / section sign）**：聊天、`docs/**`、`docs/_tmp/**`、commit/PR、skill 正文一律不得出现该字符（部分渲染器/字体会把它显示成乱码或异常空白）；交叉引用写「第 N 节」。**常驻生效**。  

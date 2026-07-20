@@ -95,7 +95,7 @@ nodes:
 | `read-tmp` | 读 `_tmp` |
 | `plan` | 更新 `_tmp` 里的实现步骤 |
 | `go-gate` | 验收对齐；未「可以」则停 |
-| `worktree` | 建 worktree；**必报** `Worktree: <绝对路径>` |
+| `worktree` | `bash tools/yk_worktree.sh <topic>`；**必报** `Worktree: <绝对路径>` |
 | `register-module` | 新模块：登记表 → FEATURES → mkdir |
 | `implement` | 业务代码 |
 | `unit` / `integration` / `e2e` | 跑对应测试 |
@@ -103,7 +103,7 @@ nodes:
 | `ctsync` | `yk-frontend-context-sync`（须先 commit 代码） |
 | `ctsync-ask` | 问是否 ctsync；是→ctsync→cleanup-docs-tmp→commit docs |
 | `cleanup-docs-tmp` | `yk-frontend-cleanup-docs-tmp`（宜在 **ctsync 与 docs commit 之间**） |
-| `commit` | 分 commit |
+| `commit` | 先 `bash tools/yk_check_ready.sh <topic>`（失败则停），再分 commit |
 | `merge` | `yk-frontend-merge` |
 | `remove-worktree` | 仅 worknode；默认不执行 |
 
@@ -144,4 +144,4 @@ nodes:
 
 ## 文案硬规则
 
-- **禁止章节符号（Unicode U+00A7 / section sign）**：聊天、`docs/**`、`docs/_tmp/**`、commit/PR、skill 正文一律不得出现该字符；交叉引用写「第 N 节」。**常驻生效**。  
+- **禁止章节符号（Unicode U+00A7 / section sign）**：聊天、`docs/**`、`docs/_tmp/**`、commit/PR、skill 正文一律不得出现该字符（部分渲染器/字体会把它显示成乱码或异常空白）；交叉引用写「第 N 节」。**常驻生效**。  
