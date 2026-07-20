@@ -1,5 +1,5 @@
 # test-script/integration/
 
-Mid-layer: contracts + true-net (no UI shell).  
-Command: `npm run test:integration`  
-**Not** user E2E complete.
+中间层：契约 + 真网络（无 UI 壳）。
+命令：`npm run test:integration`
+**不算**用户 E2E 完成。

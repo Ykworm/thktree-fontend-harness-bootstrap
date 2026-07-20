@@ -1,19 +1,19 @@
 # test-script/
 
-**Single in-repo harness root** (no git sub-repository for tests).
+**仓库内唯一测试根目录**（测试不单独建 git 子仓库）。
 
-| Path | Role |
+| 路径 | 职责 |
 |------|------|
-| `config/` `support/` | env, keys, spawn |
-| `unit/` | optional pure tests |
-| `integration/` | mid-layer (`test:integration`) — **not** E2E |
-| `e2e/common/` | **true-shell UI E2E** (`test:e2e`) |
-| `e2e/legacy/` | experiments only — not E2E done |
+| `config/` `support/` | 环境、密钥、进程启动 |
+| `unit/` | 可选纯逻辑单测 |
+| `integration/` | 中间层（`test:integration`）——**不算** E2E |
+| `e2e/common/` | **真壳 UI E2E**（`test:e2e`） |
+| `e2e/legacy/` | 仅实验路径——不算 E2E 完成 |
 
-| Script | Layer | User E2E? |
-|--------|-------|-----------|
-| `test:unit` | Unit | No |
-| `test:integration` | Integration | **No** |
-| `test:e2e` | True shell UI | **Yes** (100% real path) |
+| 脚本 | 层级 | 用户 E2E？ |
+|------|------|-----------|
+| `test:unit` | Unit | 否 |
+| `test:integration` | Integration | **否** |
+| `test:e2e` | 真壳 UI | **是**（100% 真路径） |
 
-See `docs/test/SYSTEM.md`.
+详见 `docs/test/SYSTEM.md`。
