@@ -1,5 +1,5 @@
 {
-  "name": "thktree-fontend-harness-bootstrap",
+  "name": "frontend-harness-bootstrap",
   "private": true,
   "description": "Frontend harness bootstrap scaffold (scripts are stubs until product-specific runners land)",
   "scripts": {

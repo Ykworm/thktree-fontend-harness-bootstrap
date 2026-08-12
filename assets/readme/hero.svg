@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="hero-title hero-desc">
+  <title id="hero-title">frontend-harness-bootstrap</title>
+  <desc id="hero-desc">给大前端新项目铺好协作 skill、双轨 docs 与 test-script harness；右侧为 dev/test 双轨拆进度示意。</desc>
+
+  <rect width="1200" height="360" rx="24" fill="#0B0D10"/>
+
+  <!-- left: identity -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif">
+    <text x="56" y="92" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="17" letter-spacing="3" fill="#8A94A3">FRONTEND HARNESS · BOOTSTRAP TEMPLATE</text>
+    <text x="56" y="158" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="52" font-weight="700" fill="#E8EBEE">frontend-</text>
+    <text x="56" y="224" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="52" font-weight="700" fill="#E8EBEE">harness-bootstrap</text>
+    <text x="56" y="272" font-size="23" fill="#B9C2CC">给大前端新项目铺好协作约定骨架：</text>
+    <text x="56" y="304" font-size="23" fill="#B9C2CC">协作 skill · 双轨 docs · test-script harness</text>
+  </g>
+
+  <!-- metadata chips -->
+  <g font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="15">
+    <rect x="56" y="320" width="148" height="30" rx="9" fill="#161A1F" stroke="#262D36"/>
+    <circle cx="76" cy="335" r="4" fill="#F5A301"/>
+    <text x="90" y="340" fill="#C6CDD6">Pre-Alpha</text>
+
+    <rect x="216" y="320" width="150" height="30" rx="9" fill="#161A1F" stroke="#262D36"/>
+    <circle cx="236" cy="335" r="4" fill="#3B82F6"/>
+    <text x="250" y="340" fill="#C6CDD6">v0.0.1-dev</text>
+
+    <rect x="378" y="320" width="110" height="30" rx="9" fill="#161A1F" stroke="#262D36"/>
+    <circle cx="398" cy="335" r="4" fill="#3DDC97"/>
+    <text x="412" y="340" fill="#C6CDD6">MIT</text>
+  </g>
+
+  <!-- divider -->
+  <line x1="700" y1="64" x2="700" y2="316" stroke="#262D36" stroke-width="1"/>
+
+  <!-- right: two-rail diagram -->
+  <g>
+    <!-- start pill -->
+    <rect x="722" y="60" width="150" height="36" rx="9" fill="#161A1F" stroke="#2E3540"/>
+    <text x="797" y="84" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="15" text-anchor="middle" fill="#E8EBEE">AGENTS.md</text>
+
+    <!-- dev rail -->
+    <path d="M795 96 V160 H1136" stroke="#3DDC97" stroke-width="3" fill="none"/>
+    <path d="M1136 153 l14 7 l-14 7 z" fill="#3DDC97"/>
+    <text x="738" y="150" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="14" font-weight="700" fill="#3DDC97">DEV</text>
+    <circle cx="900" cy="160" r="5" fill="#3DDC97"/>
+    <circle cx="1010" cy="160" r="5" fill="#3DDC97"/>
+    <circle cx="1110" cy="160" r="5" fill="#3DDC97"/>
+    <text x="900" y="145" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="14" text-anchor="middle" fill="#C6CDD6">docs/dev</text>
+    <text x="1010" y="145" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="14" text-anchor="middle" fill="#C6CDD6">war-stories</text>
+    <text x="1110" y="145" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="14" text-anchor="middle" fill="#C6CDD6">modules</text>
+
+    <!-- test rail -->
+    <path d="M820 96 V268 H1136" stroke="#F5B301" stroke-width="3" fill="none"/>
+    <path d="M1136 261 l14 7 l-14 7 z" fill="#F5B301"/>
+    <text x="752" y="258" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="14" font-weight="700" fill="#F5B301">TEST</text>
+    <circle cx="880" cy="268" r="5" fill="#F5B301"/>
+    <circle cx="990" cy="268" r="5" fill="#F5B301"/>
+    <circle cx="1090" cy="268" r="5" fill="#F5B301"/>
+    <text x="880" y="253" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="14" text-anchor="middle" fill="#C6CDD6">docs/test</text>
+    <text x="990" y="253" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="14" text-anchor="middle" fill="#C6CDD6">case-map</text>
+    <text x="1090" y="253" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="14" text-anchor="middle" fill="#C6CDD6">test-script</text>
+
+    <text x="722" y="322" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="15" fill="#8A94A3">双轨拆进度 · E2E done = 真壳 + 零 mock</text>
+  </g>
+</svg>

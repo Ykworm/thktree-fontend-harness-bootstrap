@@ -1,8 +1,8 @@
 # Manifest — frontend harness bootstrap 约定骨架
 
-> 仓路径：`thktree-fontend-harness-bootstrap`  
-> 从 `thktree-tauri/tmp/bootstrap-greenfield-sim` **迁出** 为独立仓。  
-> 约定来自 Desktop 实践定稿；产品仓对齐本仓结构，不必在产品仓 `tmp/` 再维护第二份。
+> 仓路径：`frontend-harness-bootstrap`  
+> 从产品仓 `tmp/bootstrap-greenfield-sim` **迁出** 为独立模板仓。  
+> 约定来自真实产品实践定稿；产品仓对齐本仓结构，不必在产品仓 `tmp/` 再维护第二份。
 
 ---
 

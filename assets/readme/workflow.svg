@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-labelledby="wf-title wf-desc">
+  <title id="wf-title">从模板到产品：init.sh 一键铺骨架</title>
+  <desc id="wf-desc">frontend-harness-bootstrap 模板经 tools/init.sh 把 AGENTS.md、双轨 docs、test-script 与 tools 铺进新项目，全程共享约定不共享操作层。</desc>
+
+  <rect width="1200" height="420" rx="24" fill="#0B0D10"/>
+
+  <!-- stage 1 -->
+  <rect x="390" y="44" width="420" height="46" rx="12" fill="#161A1F" stroke="#2E3540"/>
+  <text x="600" y="74" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#E8EBEE">frontend-harness-bootstrap（模板仓）</text>
+
+  <!-- arrow -->
+  <path d="M596 90 h8 v22 h12 l-16 14 l-16 -14 h12 z" fill="#3DDC97"/>
+
+  <!-- stage 2 -->
+  <rect x="390" y="120" width="420" height="46" rx="12" fill="#0F1412" stroke="#3DDC97"/>
+  <text x="600" y="150" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#3DDC97">bash tools/init.sh &lt;新项目&gt;</text>
+
+  <!-- fan-out connectors -->
+  <g stroke="#2E3540" stroke-width="2">
+    <line x1="600" y1="166" x2="165" y2="216"/>
+    <line x1="600" y1="166" x2="440" y2="216"/>
+    <line x1="600" y1="166" x2="745" y2="216"/>
+    <line x1="600" y1="166" x2="1035" y2="216"/>
+  </g>
+
+  <!-- output boxes -->
+  <g>
+    <rect x="30" y="216" width="270" height="110" rx="12" fill="#12151A" stroke="#262D36"/>
+    <text x="48" y="250" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" font-weight="700" fill="#E8EBEE">AGENTS.md</text>
+    <text x="48" y="280" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="15" fill="#8A94A3">skills → .agents/skills/</text>
+    <text x="48" y="306" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="15" fill="#8A94A3">分清 dev / test 轨</text>
+
+    <rect x="320" y="216" width="270" height="110" rx="12" fill="#12151A" stroke="#262D36"/>
+    <text x="338" y="250" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" font-weight="700" fill="#E8EBEE">docs/</text>
+    <text x="338" y="280" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="15" fill="#8A94A3">dev · test · _tmp · modules</text>
+    <text x="338" y="306" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="15" fill="#8A94A3">双轨拆进度 + war-stories</text>
+
+    <rect x="610" y="216" width="270" height="110" rx="12" fill="#12151A" stroke="#262D36"/>
+    <text x="628" y="250" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" font-weight="700" fill="#E8EBEE">test-script/</text>
+    <text x="628" y="280" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="15" fill="#8A94A3">unit · integration · e2e</text>
+    <text x="628" y="306" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="15" fill="#8A94A3">真壳零 mock = E2E done</text>
+
+    <rect x="900" y="216" width="270" height="110" rx="12" fill="#12151A" stroke="#262D36"/>
+    <text x="918" y="250" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" font-weight="700" fill="#E8EBEE">tools/</text>
+    <text x="918" y="280" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="15" fill="#8A94A3">init.sh · yk_worktree.sh</text>
+    <text x="918" y="306" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="15" fill="#8A94A3">check · 校验与自检</text>
+  </g>
+
+  <!-- bottom band -->
+  <rect x="30" y="354" width="1140" height="50" rx="12" fill="#161A1F" stroke="#262D36"/>
+  <text x="600" y="385" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="16" fill="#C6CDD6">共享约定 · 不共享操作层 —— E2E done = 真壳 + 零 mock</text>
+</svg>

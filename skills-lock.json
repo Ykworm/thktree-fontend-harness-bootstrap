@@ -1,0 +1,15 @@
+{
+  "version": 2,
+  "ykskillRoot": "/Users/yuweikang/dev/ykcode/ykskill",
+  "skills": {
+    "yk-frontend-cleanup-docs-tmp": "harness",
+    "yk-frontend-context-sync": "harness",
+    "yk-frontend-ctsync": "harness",
+    "yk-frontend-freemode": "harness",
+    "yk-frontend-fullmode": "harness",
+    "yk-frontend-litemode": "harness",
+    "yk-frontend-merge": "harness",
+    "yk-frontend-newmode": "harness",
+    "yk-frontend-project-test": "harness"
+  }
+}

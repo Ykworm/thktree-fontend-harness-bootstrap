@@ -55,12 +55,33 @@ echo "=== 初始化 frontend harness 骨架 ==="
 echo "目标: $TARGET"
 echo ""
 
-# --- .agents/skills ---
+# --- skills (via ykskill symlink) ---
 echo "[skills]"
+YKSKILL_ROOT="${YKSKILL_ROOT:-}"
+if [[ -z "$YKSKILL_ROOT" ]]; then
+  echo -e "${RED}错误: 未设置 YKSKILL_ROOT（ykskill 仓库根目录）${NC}"
+  exit 1
+fi
+LINK_SCRIPT="$YKSKILL_ROOT/tools/link-skills.sh"
+LOCK_TEMPLATE="$YKSKILL_ROOT/skills-lock.frontend-harness.json"
+
+if [[ ! -f "$LINK_SCRIPT" ]]; then
+  echo -e "${RED}错误: 找不到 ykskill link 脚本: $LINK_SCRIPT${NC}"
+  exit 1
+fi
+
 mkdir -p "$TARGET/.agents/skills"
-for skill_dir in "$BOOTSTRAP_DIR/.agents/skills"/yk-frontend-*; do
-  [[ -d "$skill_dir" ]] && copy_item "$skill_dir" "$TARGET/.agents/skills/$(basename "$skill_dir")"
-done
+if [[ -e "$TARGET/skills-lock.json" ]] && ! $FORCE; then
+  echo -e "  ${YELLOW}SKIP${NC}  skills-lock.json (已存在，仍尝试 link)"
+else
+  cp "$LOCK_TEMPLATE" "$TARGET/skills-lock.json"
+  # 模板 lock 可能带机器绑定路径，落盘前用当前 YKSKILL_ROOT 重写
+  sed -i.bak "s#\"ykskillRoot\": \"[^\"]*\"#\"ykskillRoot\": \"$YKSKILL_ROOT\"#" "$TARGET/skills-lock.json"
+  rm -f "$TARGET/skills-lock.json.bak"
+  echo -e "  ${GREEN}COPY${NC}  skills-lock.json"
+  copied=$((copied + 1))
+fi
+bash "$LINK_SCRIPT" "$TARGET" ${FORCE:+--force}
 echo ""
 
 # --- AGENTS.md ---
@@ -113,7 +134,7 @@ else
 {
   "name": "${PROJECT_NAME}",
   "private": true,
-  "description": "Frontend project (bootstrapped from thktree-fontend-harness-bootstrap)",
+  "description": "Frontend project (bootstrapped from frontend-harness-bootstrap)",
   "scripts": {
     "test:unit": "echo \"TODO: unit runner\"",
     "test:integration": "echo \"TODO: integration mid-layer (contracts + true-net)\"",

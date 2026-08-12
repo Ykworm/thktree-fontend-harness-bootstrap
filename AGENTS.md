@@ -1,4 +1,4 @@
-# Agents — thktree-fontend-harness-bootstrap
+# Agents — frontend-harness-bootstrap
 
 ## 路径推导
 
