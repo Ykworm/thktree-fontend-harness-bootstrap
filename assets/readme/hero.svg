@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="hero-title hero-desc">
   <title id="hero-title">frontend-harness-bootstrap</title>
-  <desc id="hero-desc">给大前端新项目铺好协作 skill、双轨 docs 与 test-script harness；右侧为 dev/test 双轨拆进度示意。</desc>
+  <desc id="hero-desc">给大前端新项目铺好协作 skill、双轨 docs（协作轨 + 测试轨）与 test-script harness；右侧为双轨拆进度示意。</desc>
 
   <rect width="1200" height="360" rx="24" fill="#0B0D10"/>
 
@@ -37,16 +37,16 @@
     <rect x="722" y="60" width="150" height="36" rx="9" fill="#161A1F" stroke="#2E3540"/>
     <text x="797" y="84" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="15" text-anchor="middle" fill="#E8EBEE">AGENTS.md</text>
 
-    <!-- dev rail -->
+    <!-- chat rail -->
     <path d="M795 96 V160 H1136" stroke="#3DDC97" stroke-width="3" fill="none"/>
     <path d="M1136 153 l14 7 l-14 7 z" fill="#3DDC97"/>
-    <text x="738" y="150" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="14" font-weight="700" fill="#3DDC97">DEV</text>
-    <circle cx="900" cy="160" r="5" fill="#3DDC97"/>
-    <circle cx="1010" cy="160" r="5" fill="#3DDC97"/>
-    <circle cx="1110" cy="160" r="5" fill="#3DDC97"/>
-    <text x="900" y="145" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="14" text-anchor="middle" fill="#C6CDD6">docs/dev</text>
-    <text x="1010" y="145" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="14" text-anchor="middle" fill="#C6CDD6">war-stories</text>
-    <text x="1110" y="145" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="14" text-anchor="middle" fill="#C6CDD6">modules</text>
+    <text x="738" y="150" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="14" font-weight="700" fill="#3DDC97">CHAT</text>
+    <circle cx="880" cy="160" r="5" fill="#3DDC97"/>
+    <circle cx="990" cy="160" r="5" fill="#3DDC97"/>
+    <circle cx="1100" cy="160" r="5" fill="#3DDC97"/>
+    <text x="880" y="145" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="14" text-anchor="middle" fill="#C6CDD6">docs/_tmp</text>
+    <text x="990" y="145" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="14" text-anchor="middle" fill="#C6CDD6">newmode.yaml</text>
+    <text x="1100" y="145" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="14" text-anchor="middle" fill="#C6CDD6">ctsync</text>
 
     <!-- test rail -->
     <path d="M820 96 V268 H1136" stroke="#F5B301" stroke-width="3" fill="none"/>
@@ -59,6 +59,6 @@
     <text x="990" y="253" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="14" text-anchor="middle" fill="#C6CDD6">case-map</text>
     <text x="1090" y="253" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="14" text-anchor="middle" fill="#C6CDD6">test-script</text>
 
-    <text x="722" y="322" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="15" fill="#8A94A3">双轨拆进度 · E2E done = 真壳 + 零 mock</text>
+    <text x="722" y="322" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="15" fill="#8A94A3">协作轨 · 测试轨 —— E2E done = 真壳 + 零 mock</text>
   </g>
 </svg>

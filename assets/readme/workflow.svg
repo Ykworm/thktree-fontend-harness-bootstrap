@@ -28,7 +28,7 @@
     <rect x="30" y="216" width="270" height="110" rx="12" fill="#12151A" stroke="#262D36"/>
     <text x="48" y="250" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" font-weight="700" fill="#E8EBEE">AGENTS.md</text>
     <text x="48" y="280" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="15" fill="#8A94A3">skills → .agents/skills/</text>
-    <text x="48" y="306" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="15" fill="#8A94A3">分清 dev / test 轨</text>
+    <text x="48" y="306" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="15" fill="#8A94A3">新手村地图 + 四种模式</text>
 
     <rect x="320" y="216" width="270" height="110" rx="12" fill="#12151A" stroke="#262D36"/>
     <text x="338" y="250" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" font-weight="700" fill="#E8EBEE">docs/</text>

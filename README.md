@@ -53,6 +53,10 @@
 
 骨架里最值钱的不是文件，而是**和 AI 一起干活的方式**——一共四种，按活的大小挑一个：
 
+<p align="center">
+  <img src="./assets/readme/modes.svg" width="100%" alt="四种协作模式：litemode（默认）、fullmode、freemode、newmode，约束度从低到高，newmode 为自定义流程">
+</p>
+
 | 模式 | 一句话 | 什么时候用 |
 |------|--------|-----------|
 | **litemode**（默认） | 日常微改的轻量闭环：动手 → 提交 → 问你要不要同步文档 | 微改、默认日常 |
