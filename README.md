@@ -30,24 +30,24 @@
 
 - 测试怎么分层？E2E 做到什么程度才算「完成」？
 - 进度记在哪？「聊」和「证」两条线，会不会互相打架？
-- agent 的技能（skills），到底是复制一份进项目，还是放在别处？
+- agent 的 skills，到底是复制一份进项目，还是放在别处？
 
-以前我也纠结。后来想通了：与其每个项目都从零发明一套规矩，不如把「规矩」做成一套**骨架**，一次搭好、到处复用；把「技能」集中放进一个**中央仓库**，每个项目只挂一个链接。
+以前我也纠结。后来想通了：与其每个项目都从零发明一套规矩，不如把「规矩」做成一套**骨架**，一次搭好、到处复用；把「Skill」集中放进一个**中央仓库**，每个项目只挂一个链接。
 
 于是就有了这个模板。它只做两件事：
 
 1. **骨架，一键铺** — 新项目来了，跑一句 `bash tools/init.sh 新项目路径`，AGENTS.md、双轨 docs、test-script 骨架全部就位。
-2. **技能，是「借」的** — `.agents/skills/` 里放的不是技能的副本，而是指向中央技能库的链接。技能升级只改一处，所有项目跟着生效，不用挨个去同步。
+2. **Skill，是「借」的** — `.agents/skills/` 里放的不是 Skill 的副本，而是指向中央 Skill 库的链接。Skill 升级只改一处，所有项目跟着生效，不用挨个去同步。
 
 <p align="center">
-  <img src="./assets/readme/central-skills.svg" width="100%" alt="中央技能库：技能只存一份，各项目在 .agents/skills/ 挂链接借用，改一处处处生效">
+  <img src="./assets/readme/central-skills.svg" width="100%" alt="中央 Skill 库：Skill 只存一份，各项目在 .agents/skills/ 挂链接借用，改一处处处生效">
 </p>
 
 就像楼下新开了一家公共图书馆：新店开张，不用自己囤一屋子书，办张卡就能借。书更新了，卡还是那张卡，新书照样借得到。
 
-这就是「**中央 Skill 管理**」——**技能归技能库管，项目只管用。** 剩下的，交给骨架和链接。
+这就是「**中央 Skill 管理**」——**Skill 归 Skill 库管，项目只管用。** 剩下的，交给骨架和链接。
 
-而这套技能库里最常被翻的，是「怎么和 AI 一起干活」的四种方式——**litemode、fullmode、freemode、newmode**（图上那些小标签就是它们）。按活的大小挑一本，挑错了还能换。它们就是这个骨架的主角，下一节讲。
+而这套 Skill 库里最常被翻的，是「怎么和 AI 一起干活」的四种方式——**litemode、fullmode、freemode、newmode**（图上那些小标签就是它们）。按活的大小挑一本，挑错了还能换。它们就是这个骨架的主角，下一节讲。
 
 ---
 
@@ -56,7 +56,7 @@
 骨架里最值钱的不是文件，而是**和 AI 一起干活的方式**——一共四种，按活的大小挑一个：
 
 <p align="center">
-  <img src="./assets/readme/modes.svg" width="100%" alt="四种协作模式：litemode（默认）、fullmode、freemode、newmode，约束度各不相同，newmode 可自由组合 yk-* 技能">
+  <img src="./assets/readme/modes.svg" width="100%" alt="四种协作模式：litemode（默认）、fullmode、freemode、newmode，约束度各不相同，newmode 可自由组合 yk-* Skill">
 </p>
 
 | 模式 | 一句话 | worktree | 什么时候用 |
@@ -64,9 +64,9 @@
 | **litemode**（默认） | 日常微改的轻量闭环：讨论 → 计划 → 实现 + unit → 提交 → 问你要不要同步文档 | **强制**（路径 + merge） | 微改、默认日常 |
 | **fullmode** | 完整闭环：计划 → 实现 → 集成 + E2E（真壳零 mock）→ 同步文档 → 合并 | **强制**（路径 + merge） | 架构、高风险、大活 |
 | **freemode** | 全自由：不强制规划、测试、合并，怎么舒服怎么来 | 可选 | 实验、头脑风暴、不收尾 |
-| **newmode** | 自定义流程：自由组合 `yk-*` 技能，生成 YAML 照着执行 | 按 step 定 | 特殊流程、「帮我组个流程」 |
+| **newmode** | 自定义流程：自由组合 `yk-*` Skill，生成 YAML 照着执行 | 按 step 定 | 特殊流程、「帮我组个流程」 |
 
-- **模式是剧本，`yk-*` 技能是积木**：litemode / fullmode / freemode 就是现成剧本（一组 skill 按固定顺序跑）；`newmode` 是让你自己拼剧本——把 `yk-frontend-merge`、`yk-frontend-context-sync`（ctsync）、`yk-frontend-cleanup-docs-tmp`、`yk-frontend-project-test` 这些积木按你的顺序排，生成 YAML 照着走。
+- **模式是剧本，`yk-*` Skill 是积木**：litemode / fullmode / freemode 就是现成剧本（一组 Skill 按固定顺序跑）；`newmode` 是让你自己拼剧本——把 `yk-frontend-merge`、`yk-frontend-context-sync`（ctsync）、`yk-frontend-cleanup-docs-tmp`、`yk-frontend-project-test` 这些积木按你的顺序排，生成 YAML 照着走。
 - **worktree 是什么**：每个任务一个独立的「工位」——单独分支 + 目录，互不污染。`bash tools/yk_worktree.sh <topic>` 一键建好，做完 merge 回主仓。litemode / fullmode 走这条路，freemode 可绕过，newmode 由你点的 step 说了算。
 - **共同点**：都认同一套动作——「聊 → 做 → 证 → 收」；区别只在**多少强制、多少自动**（freemode 可能一条都不走，newmode 由你点）。
 - **挑错了不慌：中途怎么切**。切换不是重启，是「同一场活，换个规矩继续」——直接说一句模式名（或触发词）就行，agent 接手现状（worktree、分支、`docs/_tmp/<topic>.md` 三种模式共用同一套路径），从当前节点起按新模式的流程走：
@@ -79,12 +79,12 @@
 **剧本 × 积木，一张图说清：**
 
 <p align="center">
-  <img src="./assets/readme/skill-modes.svg" width="100%" alt="模式是剧本、yk-* 技能是积木：litemode/fullmode/freemode 现成剧本，newmode 自由排序；merge、context-sync、ctsync、cleanup-docs-tmp、project-test 是积木">
+  <img src="./assets/readme/skill-modes.svg" width="100%" alt="模式是剧本、yk-* Skill 是积木：litemode/fullmode/freemode 现成剧本，newmode 自由排序；merge、context-sync、ctsync、cleanup-docs-tmp、project-test 是积木">
 </p>
 
-四个模式本身也是 `yk-*` 技能（剧本技能）；下面那排是拼剧本的单件积木。现成剧本把积木排好固定顺序，`newmode` 把顺序交给你。
+四个模式本身也是 `yk-*` Skill（剧本 Skill）；下面那排是拼剧本的单件积木。现成剧本把积木排好固定顺序，`newmode` 把顺序交给你。
 
-这四个就是骨架的「主角」——前面那张图里的 litemode、fullmode、freemode、newmode 这些技能，干的就是这事。
+这四个就是骨架的「主角」——前面那张图里的 litemode、fullmode、freemode、newmode 这些 Skill，干的就是这事。
 
 ---
 
@@ -99,7 +99,7 @@
    bash tools/init.sh /path/to/new-project
    ```
 
-   `YKSKILL_ROOT` 指向你的中央技能库——就是故事里那家「图书馆」。
+   `YKSKILL_ROOT` 指向你的中央 Skill 库——就是故事里那家「图书馆」。
 
 2. **读 `AGENTS.md`** — 它像一张新手村地图，先分清协作轨（`docs/_tmp/`）和测试轨（`docs/test/`）往哪走。
 3. **翻一遍测试宪法** — `docs/test/SYSTEM.md`，测试的规矩都写在里面。
@@ -169,14 +169,14 @@
 
 | 工具 | 做什么 |
 |------|--------|
-| `tools/init.sh` | 一键把骨架铺进新项目（AGENTS、docs、test-script、tools、.env.example），并把技能挂进来（见下） |
+| `tools/init.sh` | 一键把骨架铺进新项目（AGENTS、docs、test-script、tools、.env.example），并把 Skill 挂进来（见下） |
 | `tools/yk_worktree.sh <topic>` | 幂等建「工位」：worktree + 分支，重复跑安全 |
 | `tools/yk_check_ready.sh <topic>` | commit 前自检：`_tmp` 讨论稿在不在、改动里有没有章节符号、分支名对不对 |
 | `tools/check_module_registry.sh` | 校验模块注册表（等价 `npm run check:modules`） |
-| **`link-skills.sh`**（在 ykskill 里，`init.sh` 调用） | 读 `skills-lock.json`，把中央技能库的 skill **以软链接**挂进项目的 `.agents/skills/`——不是复制（可选 `--mirror-to .claude/skills` 建目录级镜像，见下） |
+| **`link-skills.sh`**（在 ykskill 里，`init.sh` 调用） | 读 `skills-lock.json`，把中央 Skill 库的 Skill **以软链接**挂进项目的 `.agents/skills/`——不是复制（可选 `--mirror-to .claude/skills` 建目录级镜像，见下） |
 | **ctsync**（`yk-frontend-context-sync` 触发词） | 「代码 → 文档」单向同步：把**已 commit** 的改动按 `docs/modules/README.md` 注册表映射，回写进 `docs/`（详情见下） |
 
-**skill 是「挂」进来的**：`.agents/skills/` 里每一项都是指向中央技能库的软链接（symlink）。这就是故事里「图书馆借书」的真实动作——技能升级只改中央一处，项目下次打开就是新版。想让 Claude Code 等工具也读到同一批技能，给 `link-skills.sh` 传 `--mirror-to .claude/skills` 即可：它会建一条**目录级**软链（`.claude/skills` → `.agents/skills`），技能仍只存一份、两边共用；重跑 `--force` 会自动重建这条链。`.claude` 那套「复制规则」的玩法（比如把 `.ai/` 规则复制进 `.claude/commands/`）不在此列。
+**Skill 是「挂」进来的**：`.agents/skills/` 里每一项都是指向中央 Skill 库的软链接（symlink）。这就是故事里「图书馆借书」的真实动作——Skill 升级只改中央一处，项目下次打开就是新版。想让 Claude Code 等工具也读到同一批 Skill，给 `link-skills.sh` 传 `--mirror-to .claude/skills` 即可：它会建一条**目录级**软链（`.claude/skills` → `.agents/skills`），Skill 仍只存一份、两边共用；重跑 `--force` 会自动重建这条链。`.claude` 那套「复制规则」的玩法（比如把 `.ai/` 规则复制进 `.claude/commands/`）不在此列。
 
 **ctsync（`yk-frontend-context-sync`）**：把**已 commit** 的代码/测试改动，按 `docs/modules/README.md` 注册表映射，回写进 `docs/`。它是「代码 → 文档」的单向同步——不 commit 文档、不发明模块名。litemode 里是「做完问你要不要」，fullmode 里是「必做」。
 
