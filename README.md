@@ -29,7 +29,7 @@
 你有没有过这种时刻：新项目刚建好，一行代码还没写，先被一堆「怎么开始」的问题堵住——
 
 - 测试怎么分层？E2E 做到什么程度才算「完成」？
-- 进度记在哪？开发和测试两条线，会不会互相打架？
+- 进度记在哪？「聊」和「证」两条线，会不会互相打架？
 - agent 的技能（skills），到底是复制一份进项目，还是放在别处？
 
 以前我也纠结。后来想通了：与其每个项目都从零发明一套规矩，不如把「规矩」做成一套**骨架**，一次搭好、到处复用；把「技能」集中放进一个**中央仓库**，每个项目只挂一个链接。
@@ -56,7 +56,7 @@
 骨架里最值钱的不是文件，而是**和 AI 一起干活的方式**——一共四种，按活的大小挑一个：
 
 <p align="center">
-  <img src="./assets/readme/modes.svg" width="100%" alt="四种协作模式：litemode（默认）、fullmode、freemode、newmode，约束度从低到高，newmode 为自定义流程">
+  <img src="./assets/readme/modes.svg" width="100%" alt="四种协作模式：litemode（默认）、fullmode、freemode、newmode，约束度各不相同，newmode 可自由组合 yk-* 技能">
 </p>
 
 | 模式 | 一句话 | worktree | 什么时候用 |
@@ -68,7 +68,7 @@
 
 - **模式是剧本，`yk-*` 技能是积木**：litemode / fullmode / freemode 就是现成剧本（一组 skill 按固定顺序跑）；`newmode` 是让你自己拼剧本——把 `yk-frontend-merge`、`yk-frontend-context-sync`（ctsync）、`yk-frontend-cleanup-docs-tmp`、`yk-frontend-project-test` 这些积木按你的顺序排，生成 YAML 照着走。
 - **worktree 是什么**：每个任务一个独立的「工位」——单独分支 + 目录，互不污染。`bash tools/yk_worktree.sh <topic>` 一键建好，做完 merge 回主仓。litemode / fullmode 走这条路，freemode 可绕过，newmode 由你点的 step 说了算。
-- **共同点**：都能走完「聊 → 做 → 证 → 收」；区别只在**多少强制、多少自动**。
+- **共同点**：都认同一套动作——「聊 → 做 → 证 → 收」；区别只在**多少强制、多少自动**（freemode 可能一条都不走，newmode 由你点）。
 - **挑错了不慌：中途怎么切**。切换不是重启，是「同一场活，换个规矩继续」——直接说一句模式名（或触发词）就行，agent 接手现状（worktree、分支、`docs/_tmp/<topic>.md` 三种模式共用同一套路径），从当前节点起按新模式的流程走：
   - **freemode → litemode / fullmode**：实验出了有用结果，说「升 litemode 收尾」，把成果正式落盘 + 合入。
   - **litemode ↔ fullmode**：活变大（要写集成/E2E 测试、文档必须同步）→ 升 fullmode；活变小 → 回 litemode。
@@ -76,7 +76,15 @@
   - 跳过的步骤不用重来：freemode 没建的 worktree / `_tmp`，切到强制模式后由对应节点补建（`_tmp` 无则先写最短稿）。
 - **触发方式**：直接说模式名（litemode / fullmode / freemode / newmode），或说「微改 / 完整流程 / 全自由 / 帮我组个流程」。
 
-这四个就是骨架的「主角」——前面那张图里的 litemode、fullmode、merge、project-test 这些技能，干的就是这事。
+**剧本 × 积木，一张图说清：**
+
+<p align="center">
+  <img src="./assets/readme/skill-modes.svg" width="100%" alt="模式是剧本、yk-* 技能是积木：litemode/fullmode/freemode 现成剧本，newmode 自由排序；merge、context-sync、ctsync、cleanup-docs-tmp、project-test 是积木">
+</p>
+
+四个模式本身也是 `yk-*` 技能（剧本技能）；下面那排是拼剧本的单件积木。现成剧本把积木排好固定顺序，`newmode` 把顺序交给你。
+
+这四个就是骨架的「主角」——前面那张图里的 litemode、fullmode、freemode、newmode 这些技能，干的就是这事。
 
 ---
 
@@ -152,6 +160,25 @@
 换别的技术栈也一样：命令可以变，证据分量不换——Unit 是快、Integration 是契约、E2E 是「用户的路真的通」。
 
 记住一条：集成测试 ≠ E2E 完成，Mock shell/IPC ≠ E2E 完成。**E2E 完成只有一种定义——真壳、真 UI、零 mock。** 那是唯一能证明「用户的路真的通」的证据。
+
+---
+
+## 工具与脚本：谁在干活
+
+骨架里除了文档，还有几把顺手的小工具：
+
+| 工具 | 做什么 |
+|------|--------|
+| `tools/init.sh` | 一键把骨架铺进新项目（AGENTS、docs、test-script、tools、.env.example），并把技能挂进来（见下） |
+| `tools/yk_worktree.sh <topic>` | 幂等建「工位」：worktree + 分支，重复跑安全 |
+| `tools/yk_check_ready.sh <topic>` | commit 前自检：`_tmp` 讨论稿在不在、改动里有没有章节符号、分支名对不对 |
+| `tools/check_module_registry.sh` | 校验模块注册表（等价 `npm run check:modules`） |
+| **`link-skills.sh`**（在 ykskill 里，`init.sh` 调用） | 读 `skills-lock.json`，把中央技能库的 skill **以软链接**挂进项目的 `.agents/skills/`——不是复制（可选 `--mirror-to .claude/skills` 建目录级镜像，见下） |
+| **ctsync**（`yk-frontend-context-sync` 触发词） | 「代码 → 文档」单向同步：把**已 commit** 的改动按 `docs/modules/README.md` 注册表映射，回写进 `docs/`（详情见下） |
+
+**skill 是「挂」进来的**：`.agents/skills/` 里每一项都是指向中央技能库的软链接（symlink）。这就是故事里「图书馆借书」的真实动作——技能升级只改中央一处，项目下次打开就是新版。想让 Claude Code 等工具也读到同一批技能，给 `link-skills.sh` 传 `--mirror-to .claude/skills` 即可：它会建一条**目录级**软链（`.claude/skills` → `.agents/skills`），技能仍只存一份、两边共用；重跑 `--force` 会自动重建这条链。`.claude` 那套「复制规则」的玩法（比如把 `.ai/` 规则复制进 `.claude/commands/`）不在此列。
+
+**ctsync（`yk-frontend-context-sync`）**：把**已 commit** 的代码/测试改动，按 `docs/modules/README.md` 注册表映射，回写进 `docs/`。它是「代码 → 文档」的单向同步——不 commit 文档、不发明模块名。litemode 里是「做完问你要不要」，fullmode 里是「必做」。
 
 ---
 
@@ -264,7 +291,7 @@
 
 ### 一句话
 
-> **Bootstrap 共享的是测试宪法，不是一堆易碎 UI 辅助的巨型公共仓。**
+> **Bootstrap 共享的是「怎么一起干活」——协作模式、双轨约定、测试宪法；不是一堆易碎 UI 辅助的巨型公共仓。**
 > 鼓励跨项目学习；**跨平台强行合代码不是默认。**
 
 ---
@@ -285,7 +312,7 @@ docs/
   modules/
 test-script/              ← harness（无 sub-repo）
 tools/                    ← init.sh · yk_worktree.sh · yk_check_ready.sh
-assets/readme/            ← README 视觉资产（hero · workflow）
+assets/readme/            ← README 视觉资产（hero · modes · skill-modes · workflow · central-skills）
 ```
 
 ---
