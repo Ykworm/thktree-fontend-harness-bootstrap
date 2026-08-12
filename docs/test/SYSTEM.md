@@ -17,11 +17,11 @@
 
 ## 3. 分层与目录
 
-| 层 | 命令 | 含义 |
-|----|------|------|
-| Unit | `test:unit` | 快，无网络 |
-| Integration | `test:integration` | 中间层真 API / 契约 — **不是** E2E |
-| **E2E** | `test:e2e` | 真壳 UI + **100% 真实 + 零 mock** |
+| 层 | 命令 | 含义 | Flutter 玩法（骨架母语） |
+|----|------|------|--------------------------|
+| Unit | `test:unit` | 快，无网络 | `flutter test test/unit/` |
+| Integration | `test:integration` | 中间层真 API / 契约 — **不是** E2E | `flutter test test/widget/` + 契约测试 |
+| **E2E** | `test:e2e` | 真壳 UI + **100% 真实 + 零 mock** | `flutter test integration_test/`（真机/模拟器 + 真后端）或 `flutter drive` |
 
 ```text
 docs/
