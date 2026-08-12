@@ -20,13 +20,14 @@ bash tools/yk_worktree.sh <topic>   # 幂等：建 worktree + 分支，输出 Wo
 | 清理 `docs/_tmp` 讨论稿 | `yk-frontend-cleanup-docs-tmp/` |
 | **测试** unit / integration / e2e | **`yk-frontend-project-test/`** |
 
-## 三轨
+## 两轨
 
 | 轨 | 路径 |
 |----|------|
 | Chat | `docs/_tmp/<topic>.md` |
-| Dev | `docs/dev/` · **`docs/dev/war-stories/`** |
 | Test | `docs/test/` · `test-script/` · **`docs/test/war-stories/`** |
+
+实现进度 = dev 指针（`docs/dev/` Next action）+ `_tmp` 链接，不单列一轨。
 
 ## 硬规则
 

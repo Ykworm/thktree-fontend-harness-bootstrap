@@ -32,8 +32,8 @@
 
     <rect x="320" y="216" width="270" height="110" rx="12" fill="#12151A" stroke="#262D36"/>
     <text x="338" y="250" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" font-weight="700" fill="#E8EBEE">docs/</text>
-    <text x="338" y="280" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="15" fill="#8A94A3">dev · test · _tmp · modules</text>
-    <text x="338" y="306" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="15" fill="#8A94A3">双轨拆进度 + war-stories</text>
+    <text x="338" y="280" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="15" fill="#8A94A3">test 轨 · _tmp 协作 · dev 指针</text>
+    <text x="338" y="306" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="15" fill="#8A94A3">双轨：协作 + 测试证据</text>
 
     <rect x="610" y="216" width="270" height="110" rx="12" fill="#12151A" stroke="#262D36"/>
     <text x="628" y="250" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" font-weight="700" fill="#E8EBEE">test-script/</text>

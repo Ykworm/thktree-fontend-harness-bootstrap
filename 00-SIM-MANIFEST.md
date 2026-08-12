@@ -13,9 +13,9 @@ bootstrap-project
 │
 ├─ README.md · AGENTS.md
 ├─ .agents/skills/          # 全部 skill（yk-frontend-*）
-├─ docs/dev/                # 开发轨
+├─ docs/dev/                # 实现进度指针（Next action + _tmp 链接）
 ├─ docs/test/               # 测试轨
-├─ docs/_tmp/ · docs/modules/
+├─ docs/_tmp/               # 协作轨（Chat 讨论稿）· docs/modules/
 ├─ test-script/             # unit / integration / e2e harness
 └─ tools/
 ```

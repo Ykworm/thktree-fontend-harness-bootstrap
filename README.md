@@ -19,7 +19,7 @@
 | 你拿到 | 它是什么 | 帮你省掉什么 |
 |--------|----------|--------------|
 | **协作 skill** | `.agents/skills/` 下的 `yk-frontend-*` + `yk-frontend-project-test` | 每次都要重新发明的 agent 工作流 |
-| **双轨 docs** | `docs/dev/`（开发轨）+ `docs/test/`（测试轨） | 开发测试抢同一份进度、文档各写各的 |
+| **双轨 docs** | `docs/_tmp/`（协作轨）+ `docs/test/`（测试轨） | 协作讨论与测试证据混在一处、进度说不清 |
 | **test-script harness** | `test-script/` 的 unit / integration / e2e 骨架 | 从零搭测试分层的纠结 |
 
 ---
@@ -49,6 +49,25 @@
 
 ---
 
+## 四种协作模式：和 AI 一起干活
+
+骨架里最值钱的不是文件，而是**和 AI 一起干活的方式**——一共四种，按活的大小挑一个：
+
+| 模式 | 一句话 | 什么时候用 |
+|------|--------|-----------|
+| **litemode**（默认） | 日常微改的轻量闭环：动手 → 提交 → 问你要不要同步文档 | 微改、默认日常 |
+| **fullmode** | 完整闭环：计划 → 实现 → 集成 + E2E（真壳零 mock）→ 同步文档 → 合并 | 架构、高风险、大活 |
+| **freemode** | 全自由：不强制 worktree、规划、测试、合并，怎么舒服怎么来 | 实验、头脑风暴、不收尾 |
+| **newmode** | 自定义流程：你点菜（worknode/step），它生成 YAML 照着执行 | 特殊流程、「帮我组个流程」 |
+
+- **共同点**：都能走完「聊 → 做 → 证 → 收」；区别只在**多少强制、多少自动**。
+- **挑错了不慌**：中途可以切模式。
+- **触发方式**：直接说模式名（litemode / fullmode / freemode / newmode），或说「微改 / 完整流程 / 全自由 / 帮我组个流程」。
+
+这四个就是骨架的「主角」——前面那张图里的 litemode、fullmode、merge、project-test 这些技能，干的就是这事。
+
+---
+
 ## 从这里开始
 
 按顺序走，四步就够：
@@ -62,22 +81,24 @@
 
    `YKSKILL_ROOT` 指向你的中央技能库——就是故事里那家「图书馆」。
 
-2. **读 `AGENTS.md`** — 它像一张新手村地图，先分清开发轨和测试轨往哪走。
+2. **读 `AGENTS.md`** — 它像一张新手村地图，先分清协作轨（`docs/_tmp/`）和测试轨（`docs/test/`）往哪走。
 3. **翻一遍测试宪法** — `docs/test/SYSTEM.md`，测试的规矩都写在里面。
 4. **跑一把测试** — `npm run test:unit|integration|e2e`（skill：`yk-frontend-project-test`）。
 
 ---
 
-## 双轨：为什么开发测试各走各的
+## 双轨：协作轨与测试轨
 
-功能是「做」出来的，可靠是「证」出来的——两件事，两条线，各记各的进度，谁也不许勾另一条的完成条：
+「想法」和「证据」是两件事：想法在协作轨聊，证据在测试轨记。两条线各记各的，谁也不许在别处勾测试的完成条：
 
-| 轨道 | 进度 | 文档 | Skills（均在 `.agents/skills/`） |
-|------|------|------|----------------------------------|
-| 开发轨 | `docs/dev/PROGRESS.md` | `docs/dev/*` · `_tmp` · modules | **`yk-frontend-*`** |
-| 测试轨 | `docs/test/PROGRESS.md` | `docs/test/*` · war-stories | **`yk-frontend-project-test`** |
+| 轨道 | 进度 | 文档 | Skills |
+|------|------|------|--------|
+| 协作轨 | `docs/_tmp/<topic>.md` | 讨论稿，Chat 连续性不靠聊天记忆 | `yk-frontend-*` 流程 |
+| 测试轨 | `docs/test/PROGRESS.md` | `docs/test/*` · `test-script/` · war-stories | **`yk-frontend-project-test`** |
 
-拆开的好处是：你随时说得清「做到哪了」和「证明到哪了」分别是怎样的状态，而不是混成一句含糊的「差不多了」。
+实现进度单独走 dev 指针（Next action + `_tmp` 链接），不再单列一条轨。
+
+拆开的好处是：你随时说得清「聊到哪了」和「证到哪了」分别是怎样的状态，而不是混成一句含糊的「差不多了」。
 
 ---
 
@@ -148,7 +169,7 @@
 
 | 共享 | 例子 |
 |------|------|
-| **约定** | 测试分层（unit / integration / E2E=真壳+100% 真实）；**`test-script/`**；docs/test vs docs/dev；war-stories 双轨；skill 全在 `.agents/skills/`；case-map；secrets；**默认无 test sub-repo** |
+| **约定** | 测试分层（unit / integration / E2E=真壳+100% 真实）；**`test-script/`**；docs/_tmp vs docs/test；war-stories 分轨；skill 全在 `.agents/skills/`；case-map；secrets；**默认无 test sub-repo** |
 | **模板** | 骨架的文件形状（SYSTEM、PROGRESS、case-map 示例、gitignore 模式） |
 | **词汇** | "E2E done" 的含义；`EXAMPLE-*` 自动删除；交叉引用写「第 N 节」 |
 
@@ -226,8 +247,9 @@ LICENSE
 .agents/skills/           ← yk-frontend-* + project-test（unit/integration/e2e）
 docs/
   test/                   ← 测试轨 + war-stories/
-  dev/                    ← 开发轨 + war-stories/
-  _tmp/ · modules/
+  _tmp/                   ← 协作轨（Chat 讨论稿）
+  dev/                    ← 实现进度指针（Next action）
+  modules/
 test-script/              ← harness（无 sub-repo）
 tools/                    ← init.sh · yk_worktree.sh · yk_check_ready.sh
 assets/readme/            ← README 视觉资产（hero · workflow）
